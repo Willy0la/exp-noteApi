@@ -1,7 +1,9 @@
-import express from "express"
+import express, { urlencoded } from "express"
 import { PORT  } from "./config/env.js"
 import { connectDb } from "./database/mongodb.js"
-import { noteRoute } from "./routes/notes.routes.js"
+import authController from "./controllers/auth.controller.js"
+import cookieParser from "cookie-parser"
+import noteRoute from "./routes/notes.route.js"
 
 //initialise the  Database when the app starts
 connectDb()
@@ -9,7 +11,9 @@ connectDb()
 //create an instance of express application
 const app = express()
 
-
+app.use(express.json())
+app.use(cookieParser())
+app.use(urlencoded({extended:false}))
 
 //test route for 
 app.get("/welcome", (req, res)=>{
@@ -19,7 +23,8 @@ app.get("/welcome", (req, res)=>{
 
 //mounting all note related routes under this path 
 app.use("/api/v1/note", noteRoute)
-
+app.use("/api/v1/user", authController.signup)
+app.use("/api/v1/user", authController.signin)
 
 
  //Start the server and listen on the specified PORT

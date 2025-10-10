@@ -2,21 +2,18 @@
 
 //This router handles all note-related requests and maps them to their respective handlers.
 import { Router } from "express";
+import createNote from "../controllers/note.controller.js";
+import authMiddleware from "../middlewares/auth.middleware.js";
 
 //instantiate Router from express application
-export const noteRoute =Router()
+ const noteRoute =Router()
 
 
 
 
 //This route handles the creation of note
 
-noteRoute.post('/create', (req,res)=>{
-
-  
-  res.send ({title:"Create new note"})
-
-})
+noteRoute.post('/create',authMiddleware, createNote)
 
 //This route handles the getting all notes from all user
 noteRoute.get('/', (req,res)=>{
@@ -44,3 +41,5 @@ noteRoute.delete('/:id', (req,res)=>{
   res.send ({title:"Delete note "})
 
 })
+
+export default noteRoute   
